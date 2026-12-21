@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+from pathlib import Path
+
+html = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -232,6 +234,15 @@
         <p><strong>Email:</strong> <a href="mailto:devprakuch@gmail.com">devprakuch@gmail.com</a></p>
       </div>
     </section>
+
+    <footer>
+      This policy applies to the current offline version of TV Timer for Android TV.
+    </footer>
   </main>
 </body>
 </html>
+"""
+
+output = Path("/mnt/data/privacy-policy-tv-timer.html")
+output.write_text(html, encoding="utf-8")
+print(f"Created {output} ({output.stat().st_size:,} bytes)")
