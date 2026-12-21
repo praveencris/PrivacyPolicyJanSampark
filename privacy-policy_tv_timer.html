@@ -1,6 +1,4 @@
-from pathlib import Path
-
-html = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -237,8 +235,3 @@ html = """<!DOCTYPE html>
   </main>
 </body>
 </html>
-"""
-
-output = Path("/mnt/data/privacy-policy-tv-timer.html")
-output.write_text(html, encoding="utf-8")
-print(f"Created {output} ({output.stat().st_size:,} bytes)")
