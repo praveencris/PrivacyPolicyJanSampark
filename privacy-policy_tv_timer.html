@@ -1,41 +1,244 @@
-Privacy Policy
-TV Timer · Effective date: December 21, 2026
-TV Timer currently works offline. It does not collect, transmit, sell, or share personal information with us or with third parties.
-1. About This Policy
-This Privacy Policy explains how TV Timer ("the app") handles information when you use it on a compatible Android TV device. TV Timer helps parents manage children's viewing time, choose which supported apps are available in Child Mode, and protect parental settings with a PIN.
-2. Information We Collect
-We do not collect personal information. The app does not send information to an external server and does not currently use analytics, advertising, crash reporting, or other third-party data-collection services.
-3. Information Stored on Your Device
-To provide its features, TV Timer stores limited app settings locally on your Android TV device. Depending on the features you use, this may include:
-	•	Your parent PIN, stored in encrypted form using Android security facilities.
-	•	Your selected screen-time duration and timer state.
-	•	The list of apps you have approved for Child Mode.
-	•	Local PIN verification and temporary lockout information.
-This information is used only to operate the app's parental-control features. It is not transmitted to us or to third parties. Local app data may be deleted when you clear the app's storage or uninstall the app. Device backup behavior, if enabled by Android or the device manufacturer, may be governed by the device's own settings and policies.
-4. Installed-App Information
-TV Timer checks for supported apps installed on your Android TV so that a parent can choose which apps are available in Child Mode. This information is processed on the device for app selection and launching. TV Timer does not upload the installed-app list.
-5. Permissions
-TV Timer may request Android permissions or special access needed for its features, including:
-	•	Display over other apps: used to show the screen-time limit screen when the timer expires.
-	•	Foreground service: used to keep the screen-time countdown running while you use another app.
-	•	Notifications: may be used to display the timer's ongoing notification, where required by Android.
-	•	Boot completed: used to restore an active timer after the TV restarts.
-	•	App visibility: used to identify supported launcher apps so parents can approve them.
-These permissions support the app's on-device functionality. They are not used to collect or transmit personal information.
-6. Sharing and Sale of Information
-We do not sell, rent, or share personal information. Since TV Timer does not collect or transmit personal information, there is no user information sent by the app to share with third parties.
-7. Children's Privacy
-TV Timer is a parental screen-time management tool intended to be configured and supervised by a parent or guardian. The app does not ask children to provide personal information and does not knowingly collect information about children.
-8. Data Security
-App settings remain on the device. The parent PIN is stored in encrypted form using Android security facilities. You should protect access to your Android TV and keep your device's operating system up to date. No method of electronic storage is guaranteed to be completely secure.
-9. Internet Access and Third-Party Services
-The current version of TV Timer is designed to work offline and does not use an external service to process app data. If a future version introduces network features or third-party services, this policy will be updated before those changes take effect.
-10. Your Choices and Control
-You can manage approved apps and parental settings within TV Timer. You can remove locally stored app data by clearing TV Timer's storage or uninstalling the app through Android TV settings. Removing the app may also remove its locally stored settings.
-11. Changes to This Policy
-We may update this Privacy Policy when the app's features or applicable requirements change. The latest version will be published at the same privacy-policy URL, with the effective date updated.
-12. Contact Us
-If you have questions about this Privacy Policy, contact the app developer:
-Developer: RaniKa Apps
-Email: devprakuch@gmail.com
-This policy applies to the current offline version of TV Timer for Android TV.
+from pathlib import Path
+
+html = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy Policy for TV Timer by RaniKa Apps.">
+  <meta name="theme-color" content="#101827">
+  <title>Privacy Policy | TV Timer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #596579;
+      --accent: #2563eb;
+      --border: #e3e9f2;
+      --notice-bg: #eff6ff;
+      --notice-border: #3b82f6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.75 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 56px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 12px 36px rgba(23, 32, 51, .06);
+    }
+    header { margin-bottom: 28px; }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 5vw, 2.7rem);
+      line-height: 1.2;
+      letter-spacing: -.03em;
+    }
+    .app-meta { margin: 0; color: var(--muted); }
+    .notice {
+      margin: 24px 0 32px;
+      padding: 16px 20px;
+      border-left: 4px solid var(--notice-border);
+      border-radius: 8px;
+      background: var(--notice-bg);
+      color: #1e3a8a;
+    }
+    section { margin-top: 30px; }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      line-height: 1.4;
+    }
+    p { margin: 0 0 14px; color: var(--muted); }
+    ul { margin: 8px 0 16px; padding-left: 24px; color: var(--muted); }
+    li { margin: 6px 0; padding-left: 3px; }
+    strong { color: var(--text); }
+    a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+    a:hover { text-decoration: underline; }
+    .contact {
+      padding: 18px 20px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .contact p:last-child { margin-bottom: 0; }
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    @media (max-width: 520px) {
+      body { padding: 12px 8px; }
+      .container { border-radius: 12px; padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Privacy Policy</h1>
+      <p class="app-meta"><strong>TV Timer</strong> · Effective date: December 21, 2026</p>
+    </header>
+
+    <p class="notice">
+      TV Timer currently works offline. It does not collect, transmit, sell, or
+      share personal information with us or with third parties.
+    </p>
+
+    <section>
+      <h2>1. About This Policy</h2>
+      <p>
+        This Privacy Policy explains how TV Timer ("the app") handles information
+        when you use it on a compatible Android TV device. TV Timer helps parents
+        manage children's viewing time, choose which supported apps are available
+        in Child Mode, and protect parental settings with a PIN.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Information We Collect</h2>
+      <p>
+        We do not collect personal information. The app does not send information
+        to an external server and does not currently use analytics, advertising,
+        crash reporting, or other third-party data-collection services.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Information Stored on Your Device</h2>
+      <p>
+        To provide its features, TV Timer stores limited app settings locally on
+        your Android TV device. Depending on the features you use, this may include:
+      </p>
+      <ul>
+        <li>Your parent PIN, stored in encrypted form using Android security facilities.</li>
+        <li>Your selected screen-time duration and timer state.</li>
+        <li>The list of apps you have approved for Child Mode.</li>
+        <li>Local PIN verification and temporary lockout information.</li>
+      </ul>
+      <p>
+        This information is used only to operate the app's parental-control
+        features. It is not transmitted to us or to third parties. Local app data
+        may be deleted when you clear the app's storage or uninstall the app.
+        Device backup behavior, if enabled by Android or the device manufacturer,
+        may be governed by the device's own settings and policies.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Installed-App Information</h2>
+      <p>
+        TV Timer checks for supported apps installed on your Android TV so that a
+        parent can choose which apps are available in Child Mode. This information
+        is processed on the device for app selection and launching. TV Timer does
+        not upload the installed-app list.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Permissions</h2>
+      <p>
+        TV Timer may request Android permissions or special access needed for its
+        features, including:
+      </p>
+      <ul>
+        <li><strong>Display over other apps:</strong> used to show the screen-time limit screen when the timer expires.</li>
+        <li><strong>Foreground service:</strong> used to keep the screen-time countdown running while you use another app.</li>
+        <li><strong>Notifications:</strong> may be used to display the timer's ongoing notification, where required by Android.</li>
+        <li><strong>Boot completed:</strong> used to restore an active timer after the TV restarts.</li>
+        <li><strong>App visibility:</strong> used to identify supported launcher apps so parents can approve them.</li>
+      </ul>
+      <p>
+        These permissions support the app's on-device functionality. They are
+        not used to collect or transmit personal information.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Sharing and Sale of Information</h2>
+      <p>
+        We do not sell, rent, or share personal information. Since TV Timer does
+        not collect or transmit personal information, there is no user information
+        sent by the app to share with third parties.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Children's Privacy</h2>
+      <p>
+        TV Timer is a parental screen-time management tool intended to be
+        configured and supervised by a parent or guardian. The app does not ask
+        children to provide personal information and does not knowingly collect
+        information about children.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Data Security</h2>
+      <p>
+        App settings remain on the device. The parent PIN is stored in encrypted
+        form using Android security facilities. You should protect access to your
+        Android TV and keep your device's operating system up to date. No method
+        of electronic storage is guaranteed to be completely secure.
+      </p>
+    </section>
+
+    <section>
+      <h2>9. Internet Access and Third-Party Services</h2>
+      <p>
+        The current version of TV Timer is designed to work offline and does not
+        use an external service to process app data. If a future version introduces
+        network features or third-party services, this policy will be updated
+        before those changes take effect.
+      </p>
+    </section>
+
+    <section>
+      <h2>10. Your Choices and Control</h2>
+      <p>
+        You can manage approved apps and parental settings within TV Timer. You
+        can remove locally stored app data by clearing TV Timer's storage or
+        uninstalling the app through Android TV settings. Removing the app may
+        also remove its locally stored settings.
+      </p>
+    </section>
+
+    <section>
+      <h2>11. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy when the app's features or applicable
+        requirements change. The latest version will be published at the same
+        privacy-policy URL, with the effective date updated.
+      </p>
+    </section>
+
+    <section>
+      <h2>12. Contact Us</h2>
+      <p>If you have questions about this Privacy Policy, contact the app developer:</p>
+      <div class="contact">
+        <p><strong>Developer:</strong> RaniKa Apps</p>
+        <p><strong>Email:</strong> <a href="mailto:devprakuch@gmail.com">devprakuch@gmail.com</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+"""
+
+output = Path("/mnt/data/privacy-policy-tv-timer.html")
+output.write_text(html, encoding="utf-8")
+print(f"Created {output} ({output.stat().st_size:,} bytes)")
